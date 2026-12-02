@@ -1,8 +1,7 @@
 ﻿/*************************************
 *Автор: Луцаев Владислав Николаевич  *
-*Циклы с Ветвлением                  *
+*Циклы с ветвлением                  *
 * Группа: ПИ-261                     *
-*Группа: ПИ-261                      *
 *Вариант: 14                         *
 *************************************/
 
@@ -21,21 +20,23 @@ int main() {
   double temperatureCoefficientLow = 6.55;
   double temperatureAtHighHeight = -56.6;
   double temperatureCoefficientHigh = 0.01;
+  int numberOfAnswers = 5;
 
-  cout << "Enter rise time (0.5, 1, 2, 5 or 10): ";
-  cin >> timeHours;
+  for (int indexOfTime = 0; indexOfTime < numberOfAnswers; ++indexOfTime) {
+    cout << "Enter rise time (0.5, 1, 2, 5 or 10): ";
+    cin >> timeHours;
 
-  heightKm = heightCoefficient * sqrt(timeHours);
+    heightKm = heightCoefficient * sqrt(timeHours);
 
-  if (heightKm < heightLimit) {
-    averageTemperature = temperatureAtLowHeight - (temperatureCoefficientLow * heightKm);
-  } else {
-    averageTemperature = temperatureAtHighHeight + (temperatureCoefficientHigh * heightKm);
+    if (heightKm < heightLimit) {
+      averageTemperature = temperatureAtLowHeight - (temperatureCoefficientLow * heightKm);
+    } else {
+      averageTemperature = temperatureAtHighHeight + (temperatureCoefficientHigh * heightKm);
+    }
+
+    cout << "Time = " << timeHours << " hours" << endl
+         << "Height = " << heightKm << " km" << endl
+         << "Average temperature = " << averageTemperature << endl;
   }
-
-  cout << "Time = " << timeHours << " hours" << endl
-       << "Height = " << heightKm << " km" << endl
-       << "Average temperature = " << averageTemperature << endl;
-
   return 0;
 }
